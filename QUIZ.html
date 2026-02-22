@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Estilo de Liderança</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        button {
+            width: 100%;
+            padding: 8px;
+            margin: 4px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #fafafa;
+        }
+        button.selected {
+            background-color: #2e7d32;
+            color: white;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #e8f5e9;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quiz – Estilo de Liderança</h1>
+    <div id="quiz"></div>
+    <button onclick="calculateResult()">Ver Resultado</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    const questions = [
+        "1️⃣ Quando preciso tomar uma decisão importante, eu:",
+        "2️⃣ Em situações de urgência:",
+        "3️⃣ Sobre autonomia da equipe:",
+        "4️⃣ Quando alguém erra:",
+        "5️⃣ Feedback para mim é:",
+        "6️⃣ Meu foco principal como líder é:",
+        "7️⃣ Quando há conflito na equipe:"
+    ];
+
+    const options = {
+        0: { A: "Decido com base na minha experiência e comunico ao time.", B: "Ouço a equipe antes de definir.", C: "Dou autonomia para que decidam.", D: "Avalio o nível de maturidade da equipe antes de decidir." },
+        1: { A: "Centralizo a decisão para agilizar.", B: "Escuto rapidamente o time e decido junto.", C: "Confio que cada um saberá o que fazer.", D: "Ajusto minha postura conforme o perfil das pessoas envolvidas." },
+        2: { A: "Prefiro acompanhar de perto.", B: "Equilíbrio entre autonomia e alinhamento.", C: "Dou total liberdade.", D: "Depende da experiência de cada colaborador." },
+        3: { A: "Reforço o padrão esperado.", B: "Converso para entender o que aconteceu.", C: "Acredito que faz parte do processo e deixo que aprendam sozinhos.", D: "Uso como oportunidade de desenvolvimento individual." },
+        4: { A: "Alinhamento de desempenho.", B: "Troca construtiva entre líder e equipe.", C: "Algo natural que acontece sem muita formalidade.", D: "Ferramenta essencial para crescimento profissional." },
+        5: { A: "Resultado e controle do processo.", B: "Engajamento e participação.", C: "Autonomia e confiança.", D: "Desenvolvimento das pessoas." },
+        6: { A: "Intervenho e defino a solução.", B: "Promovo diálogo entre as partes.", C: "Deixo que resolvam sozinhos.", D: "Analiso o contexto antes de agir." }
+    };
+
+    const answers = {};
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((q, index) => {
+        const div = document.createElement("div");
+        div.classList.add("question");
+        div.innerHTML = `<h3>${q}</h3>`;
+
+        Object.entries(options[index]).forEach(([key, text]) => {
+            const btn = document.createElement("button");
+            btn.innerText = `${key}) ${text}`;
+            btn.onclick = () => selectAnswer(index, key, btn);
+            div.appendChild(btn);
+        });
+
+        quizDiv.appendChild(div);
+    });
+
+    function selectAnswer(questionIndex, option, button) {
+        answers[questionIndex] = option;
+        const buttons = button.parentElement.querySelectorAll("button");
+        buttons.forEach(btn => btn.classList.remove("selected"));
+        button.classList.add("selected");
+    }
+
+    function calculateResult() {
+        const counts = { A: 0, B: 0, C: 0, D: 0 };
+        Object.values(answers).forEach(ans => counts[ans]++);
+
+        let max = 'A';
+        for (let key in counts) {
+            if (counts[key] > counts[max]) {
+                max = key;
+            }
+        }
+
+        let resultText = "";
+        if (max === 'A') resultText = "Perfil Autocrático";
+        if (max === 'B') resultText = "Perfil Democrático";
+        if (max === 'C') resultText = "Perfil Liberal";
+        if (max === 'D') resultText = "Perfil Situacional / Coaching";
+
+        const resultDiv = document.getElementById("result");
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `<strong>Resultado:</strong> ${resultText}`;
+    }
+</script>
+
+</body>
+</html>
